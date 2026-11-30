@@ -161,7 +161,7 @@ Pasamos todo el código html a una plantilla llamada `partials/_team.html.twig` 
 
 En este  proyecto vamos a usar una capa más de abstracción, creando servicios. En los servicios es donde se crean todas los accesos a la base de datos y Symfony los inyectará automáticamente (`autowiring`) donde haga falta:
 
-> Imagina un controlador que recibe un pedido. Ese controlador valida los datos, calcula el total con IVA, aplica descuentos, guarda en la base de datos y envía un email de confirmación. Al final tiene 200 líneas. Además, si mañana necesitas calcular el total desde otro sitio (un comando, una API...), tienes que copiar ese código.
+> -info-Imagina un controlador que recibe un pedido. Ese controlador valida los datos, calcula el total con IVA, aplica descuentos, guarda en la base de datos y envía un email de confirmación. Al final tiene 200 líneas. Además, si mañana necesitas calcular el total desde otro sitio (un comando, una API...), tienes que copiar ese código.
 >
 > La solución es separar responsabilidades:
 >
