@@ -88,7 +88,7 @@ Como estamos en una [API REST](https://nachoiborraies.github.io/laravel/md/es/06
 
 Más adelante trabajaremos más a fondo las API Rest.
 
-Por ejemplo, esta es la respuesta a una petición [http://127.0.0.1:8080/api/productos/1](http://127.0.0.1:8080/api/show/1):
+Por ejemplo, esta es la respuesta a una petición [http://127.0.0.1:8080/api/productos/1](http://127.0.0.1:8080/api/productos/1):
 
 ```json
 {"id":1,"name":"Producto 1","price":12.45,"photo":"product-1.png"}
@@ -206,7 +206,7 @@ Ya por último un poco de `jquery` en `/public/js/app.js`
 
 * `infoProduct` es el ID de la ventana modal 
 * `a.open-info-product` es el selector `jquery` para seleccionar todos los enlaces para ver el producto
-* Hacemos una llamada asíncrona ([ajax](https://es.wikipedia.org/wiki/AJAX)) mediante `$.get`  y cuando se recibe la respuesta ya sólo queda sustituir los datos por los reales y mostrar la ventana modal.
+* Hacemos una llamada asíncrona ([ajax](https://es.wikipedia.org/wiki/AJAX)) mediante `fetch`  y cuando se recibe la respuesta ya sólo queda sustituir los datos por los reales y mostrar la ventana modal.
 * `closeInfoProduct` es la clase que tiene la ventana modal en el aspa y el botón para cerrar.
 
 Y ya sólo resta incluir este javascript en la plantilla base:
