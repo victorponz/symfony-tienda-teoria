@@ -375,7 +375,7 @@ class CartController extends AbstractController
     }
 
     ... 
-    #[Route('/add', name: 'cart_add', methods: ['POST'])]
+    #[Route('/add', name: 'cart_add', methods: ['GET', POST'])]
     public function cart_add(Request $request): JsonResponse
     {
         //Cogemos el id del producto a añadir del cuerpo de la petición
