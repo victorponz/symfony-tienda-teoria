@@ -123,6 +123,40 @@ Como enlace usaremos el propio botón de ver producto al que le inyectaremos com
 Fíjate que le hemos añadido un atributo llamado `data-id` y le hemos puesto una clase llamada `open-info-product` para poder seleccionar con jquery todos los enlaces a ver productos y obtener el id del producto a partir de `data-id`
 
 > -info-Cuando añadimos un atributo con datos a un elemento siempre se prefija con `data-`
+> En javascript se pueden leer/escribir estos atributos personalizados mediante la propiedad `dataset` del elemento.
+> En HTML
+>
+> ```html
+> <div id="user" data-id="1234567890" data-user="carinaanand" data-date-of-birth>
+> Carina Anand
+> </div>
+> ```
+>
+> En javascript
+>
+> ```javascript
+> const el = document.querySelector("#user");
+> 
+> // el.id === 'user'
+> // el.dataset.id === '1234567890'
+> // el.dataset.user === 'carinaanand'
+> // el.dataset.dateOfBirth === ''
+> 
+> // set a data attribute
+> el.dataset.dateOfBirth = "1960-10-03";
+> // Result on JS: el.dataset.dateOfBirth === '1960-10-03'
+> // Result on HTML: <div id="user" data-id="1234567890" data-user="carinaanand" data-date-of-birth="1960-10-03">Carina Anand</div>
+> 
+> delete el.dataset.dateOfBirth;
+> // Result on JS: el.dataset.dateOfBirth === undefined
+> // Result on HTML: <div id="user" data-id="1234567890" data-user="carinaanand">Carina Anand</div>
+> 
+> if (el.dataset.someDataAttr === undefined) {
+>   el.dataset.someDataAttr = "mydata";
+>   // Result on JS: 'someDataAttr' in el.dataset === true
+>   // Result on HTML: <div id="user" data-id="1234567890" data-user="carinaanand" data-some-data-attr="mydata">Carina Anand</div>
+> }
+> ```
 
 Ahora vamos a dibujar la ventana creando un partial llamado `_infoProducto.html.twig` y seguimos las instrucciones de Bootstrap para crear [ventanas modales](https://getbootstrap.com/docs/4.0/components/modal/).
 
