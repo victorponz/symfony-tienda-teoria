@@ -375,6 +375,22 @@ class CartController extends AbstractController
     }
 
     ... 
+        
+    #[Route('/{id}', name: 'cart_get', methods: ['GET'], requirements: ['id' => '\d+'])]
+    public function cart_get(Request $request, int $id): JsonResponse
+    {
+        $id = $id ?? -1; // El valor -1 no está en ningún producto, así que devolverá 404 si no se pasa un id válido
+        
+        $product = $this->productsService->getProduct($id);
+        
+        if (!$product)
+            return new JsonResponse("[]", JsonResponse::HTTP_NOT_FOUND);
+
+        $data = $this->productsService->toCartItem($product);
+        $data["totalItems"] = $this->cart->totalItems();
+        return new JsonResponse($data, JsonResponse::HTTP_OK);
+    }
+    
     #[Route('/add', name: 'cart_add', methods: ['GET', POST'])]
     public function cart_add(Request $request): JsonResponse
     {
